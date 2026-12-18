@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los cuatro temperamentos — Test según la tradición humoral</title>
+<meta name="description" content="Cuestionario de 50 preguntas para conocer tu temperamento predominante según la teoría de los humores: sanguíneo, colérico, melancólico o flemático. Construido desde las fuentes clásicas y herméticas.">
+<style>
+  :root{
+    --morado:#3B1470;
+    --morado-medio:#7C3AED;
+    --morado-suave:#5B2EA6;
+    --lavanda:#F1EAFB;
+    --lavanda-borde:#D9C9F2;
+    --dorado:#FFD100;
+    --dorado-oscuro:#8a6d00;
+    --tinta:#241b33;
+    --tinta-suave:#57496e;
+    --fondo:#FBF9F5;
+    --papel:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--fondo);
+    color:var(--tinta);
+    line-height:1.55;
+    font-size:17px;
+  }
+  .serif{font-family:Georgia,"Times New Roman",Times,serif}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 64px}
+
+  /* ---------- Cabecera ---------- */
+  header.site{
+    background:var(--morado);
+    color:#fff;
+    padding:34px 20px 30px;
+    border-bottom:4px solid var(--dorado);
+  }
+  header.site .inner{max-width:760px;margin:0 auto}
+  header.site .kicker{
+    font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dorado);margin-bottom:10px;
+  }
+  header.site h1{
+    font-family:Georgia,"Times New Roman",Times,serif;
+    font-weight:normal;font-size:2rem;line-height:1.2;max-width:22ch;
+  }
+  header.site p{margin-top:10px;color:#e6dcf7;max-width:56ch;font-size:.98rem}
+
+  /* ---------- Pantallas ---------- */
+  .screen{display:none;padding-top:34px}
+  .screen.active{display:block}
+  h2.titulo{
+    font-family:Georgia,"Times New Roman",Times,serif;font-weight:normal;
+    font-size:1.55rem;line-height:1.25;color:var(--morado);margin-bottom:14px;
+  }
+  h3.subtitulo{
+    font-family:Georgia,"Times New Roman",Times,serif;font-weight:normal;
+    font-size:1.18rem;color:var(--morado);margin:26px 0 8px;
+  }
+  p{margin-bottom:12px}
+  .suave{color:var(--tinta-suave)}
+  .pequeno{font-size:.9rem}
+
+  .regla{width:56px;height:3px;background:var(--dorado);margin:18px 0}
+
+  /* ---------- Botones ---------- */
+  .btn{
+    display:inline-block;border:none;cursor:pointer;text-decoration:none;
+    background:var(--morado);color:#fff;font-size:1.05rem;
+    padding:14px 28px;border-radius:6px;font-family:inherit;
+  }
+  .btn:hover{background:var(--morado-suave)}
+  .btn:focus-visible{outline:3px solid var(--dorado);outline-offset:2px}
+  .btn.dorado{background:var(--dorado);color:var(--morado);font-weight:600}
+  .btn.dorado:hover{background:#f5c800}
+  .btn.secundario{background:transparent;color:var(--morado);border:1.5px solid var(--morado)}
+  .btn.secundario:hover{background:var(--lavanda)}
+  .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+  /* ---------- Avisos ---------- */
+  .aviso{
+    background:var(--lavanda);border-left:4px solid var(--morado-medio);
+    padding:14px 16px;margin:20px 0;font-size:.95rem;
+  }
+  .aviso p:last-child{margin-bottom:0}
+
+  /* ---------- Cuestionario ---------- */
+  .progreso-meta{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:.88rem;color:var(--tinta-suave);margin-bottom:8px;
+  }
+  .progreso-meta .dimension{color:var(--morado);font-weight:600}
+  .barra{height:8px;background:var(--lavanda);border:1px solid var(--lavanda-borde);border-radius:99px;overflow:hidden;margin-bottom:30px}
+  .barra .relleno{height:100%;background:var(--dorado);width:0%;transition:width .3s ease}
+  .pregunta{
+    font-family:Georgia,"Times New Roman",Times,serif;
+    font-size:1.35rem;line-height:1.35;color:var(--tinta);margin-bottom:20px;
+  }
+  .opciones{display:flex;flex-direction:column;gap:10px}
+  .opcion{
+    text-align:left;background:var(--papel);border:1.5px solid var(--lavanda-borde);
+    border-radius:8px;padding:14px 16px;font-size:1rem;line-height:1.45;
+    cursor:pointer;font-family:inherit;color:var(--tinta);width:100%;
+  }
+  .opcion:hover{border-color:var(--morado-medio);background:#fdfbff}
+  .opcion:focus-visible{outline:3px solid var(--dorado);outline-offset:1px}
+  .opcion.elegida{border-color:var(--morado);background:var(--lavanda);box-shadow:inset 4px 0 0 var(--dorado)}
+  .volver{
+    margin-top:22px;background:none;border:none;color:var(--tinta-suave);
+    font-size:.92rem;cursor:pointer;font-family:inherit;padding:6px 0;text-decoration:underline;
+  }
+  .volver:hover{color:var(--morado)}
+  .volver[disabled]{opacity:.35;cursor:default;text-decoration:none}
+
+  /* ---------- Resultado ---------- */
+  .resultado-nombre{
+    font-family:Georgia,"Times New Roman",Times,serif;
+    font-size:2rem;line-height:1.2;color:var(--morado);margin-bottom:4px;
+  }
+  .resultado-tipo{font-size:1rem;color:var(--dorado-oscuro);font-weight:600;letter-spacing:.02em;margin-bottom:16px}
+  .puntajes{margin:18px 0 6px}
+  .puntaje{margin-bottom:10px}
+  .puntaje .fila{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:4px}
+  .puntaje .fila .nombre{font-weight:600}
+  .puntaje .pista{height:10px;background:var(--lavanda);border-radius:99px;overflow:hidden}
+  .puntaje .relleno{height:100%;background:var(--morado-medio)}
+  .puntaje.primero .relleno{background:var(--morado)}
+  .puntaje.segundo .relleno{background:var(--dorado)}
+  table.correspondencias{
+    width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:.96rem;
+  }
+  table.correspondencias th, table.correspondencias td{
+    text-align:left;padding:8px 10px;border-bottom:1px solid var(--lavanda-borde);vertical-align:top;
+  }
+  table.correspondencias th{width:38%;color:var(--morado);font-weight:600;background:#fdfbff}
+  .ejes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+  .eje{background:var(--papel);border:1px solid var(--lavanda-borde);border-radius:8px;padding:12px 14px}
+  .eje .eje-titulo{font-size:.85rem;color:var(--tinta-suave);margin-bottom:6px}
+  .eje .eje-valores{display:flex;justify-content:space-between;font-weight:600;color:var(--morado)}
+  ul.limpia{list-style:none}
+  ul.limpia li{padding:5px 0 5px 18px;position:relative}
+  ul.limpia li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--dorado);border-radius:50%}
+  .dimensiones{font-size:.95rem}
+  .dimensiones li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dotted var(--lavanda-borde)}
+  .dimensiones li span:last-child{font-weight:600;color:var(--morado);white-space:nowrap}
+  .fuentes{font-size:.9rem;color:var(--tinta-suave)}
+  .fuentes li{margin-bottom:6px;margin-left:18px}
+  .fuentes a{color:var(--morado-suave)}
+  footer.site{margin-top:44px;padding-top:18px;border-top:1px solid var(--lavanda-borde);font-size:.85rem;color:var(--tinta-suave)}
+
+  /* ---------- Hoja de impresión (PDF) ---------- */
+  #print-sheet{display:none}
+  @media print{
+    body{background:#fff;font-size:12pt}
+    .app{display:none !important}
+    #print-sheet{display:block !important;color:#1c1429}
+    #print-sheet h1{font-family:Georgia,serif;font-weight:normal;font-size:22pt;color:#3B1470;margin-bottom:2pt}
+    #print-sheet h2{font-family:Georgia,serif;font-weight:normal;font-size:15pt;color:#3B1470;margin:16pt 0 6pt}
+    #print-sheet .tipo{color:#8a6d00;font-weight:bold;margin-bottom:10pt}
+    #print-sheet p{margin-bottom:8pt}
+    #print-sheet table{width:100%;border-collapse:collapse;margin:6pt 0 12pt;font-size:11pt}
+    #print-sheet th,#print-sheet td{text-align:left;padding:5pt 7pt;border-bottom:1px solid #D9C9F2;vertical-align:top}
+    #print-sheet th{width:38%;color:#3B1470}
+    #print-sheet .pie{margin-top:18pt;padding-top:8pt;border-top:2px solid #FFD100;font-size:9.5pt;color:#57496e}
+    #print-sheet ul{margin-left:16pt}
+    #print-sheet li{margin-bottom:3pt}
+  }
+
+  @media (max-width:560px){
+    body{font-size:16px}
+    header.site{padding:26px 16px 24px}
+    header.site h1{font-size:1.6rem}
+    .wrap{padding:0 16px 48px}
+    .pregunta{font-size:1.22rem}
+    .ejes{grid-template-columns:1fr}
+    .btn{width:100%;text-align:center}
+    .acciones{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="site">
+    <div class="inner">
+      <div class="kicker">Teoría de los humores · Tradición clásica y hermética</div>
+      <h1>Los cuatro temperamentos</h1>
+      <p>Sanguíneo, colérico, melancólico, flemático. Cincuenta preguntas para averiguar cuál predomina en ti, construidas desde los textos que fundaron la doctrina: Hipócrates, Galeno, Avicena, Agrippa, Lévi y Steiner.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ============ PANTALLA INICIAL ============ -->
+    <section id="screen-intro" class="screen active">
+      <h2 class="titulo">Antes de empezar</h2>
+      <p>Durante casi dos mil años, la medicina de Occidente explicó el carácter por la mezcla de cuatro humores en el cuerpo: la sangre, la bilis amarilla, la bilis negra y la flema. De su predominio salían los cuatro temperamentos, y los médicos los leían en signos concretos: la complexión, el apetito, el sueño, el ritmo de trabajo, la reacción al calor y al frío, las pasiones.</p>
+      <p>Este cuestionario sigue ese mismo camino. En lugar de la pregunta abstracta de los tests corrientes («¿qué tan sociable eres del uno al cinco?»), pregunta por cosas observables de tu cuerpo y de tu conducta, repartidas en ocho dimensiones tomadas de las diez categorías de signos de Avicena y de las seis «cosas no naturales» de la tradición galénica. Cada pregunta tiene cuatro respuestas, una por temperamento, y el resultado se obtiene por conteo, como hacía en el siglo XVI el astrólogo Diego Pérez de Mesa al juzgar una complexión por mayoría de testimonios.</p>
+      <div class="regla"></div>
+      <h3 class="subtitulo">Cómo responder</h3>
+      <p>Contesta pensando en tu manera de ser de toda la vida, no en una temporada reciente ni en cómo te gustaría ser. En las preguntas de cuerpo, sueño y reacción al clima importa sobre todo tu patrón natural, el de siempre. No hay respuestas buenas ni malas, y el orden de las opciones cambia de una pregunta a otra.</p>
+      <p>Son 50 preguntas. Toma unos diez minutos.</p>
+      <div class="aviso">
+        <p><strong>Aviso necesario.</strong> La teoría humoral fue abandonada por la medicina moderna en el siglo XIX y hoy no tiene validez médica. Este test es un instrumento de autoconocimiento en clave histórica y simbólica, apoyado en fuentes de la tradición; no es un diagnóstico clínico ni psicológico y no sustituye ninguna valoración profesional.</p>
+      </div>
+      <div class="acciones">
+        <button class="btn" id="btn-start" type="button">Empezar el test</button>
+      </div>
+    </section>
+
+    <!-- ============ PANTALLA DEL CUESTIONARIO ============ -->
+    <section id="screen-quiz" class="screen">
+      <div class="progreso-meta">
+        <span class="dimension" id="quiz-dimension"></span>
+        <span id="quiz-counter"></span>
+      </div>
+      <div class="barra"><div class="relleno" id="quiz-bar"></div></div>
+      <p class="pregunta" id="quiz-question"></p>
+      <div class="opciones" id="quiz-options"></div>
+      <button class="volver" id="btn-back" type="button">Pregunta anterior</button>
+    </section>
+
+    <!-- ============ PANTALLA DE RESULTADO ============ -->
+    <section id="screen-result" class="screen">
+      <div class="kicker" style="font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dorado-oscuro);font-weight:600;margin-bottom:8px">Tu resultado</div>
+      <div class="resultado-nombre" id="res-name"></div>
+      <div class="resultado-tipo" id="res-type"></div>
+      <div id="res-desc"></div>
+
+      <h3 class="subtitulo">Tus puntuaciones</h3>
+      <div class="puntajes" id="res-scores"></div>
+      <p class="pequeno suave">Cada respuesta suma un punto a un temperamento. La tradición no conoce tipos puros: Galeno describía nueve temperamentos y solo uno era equilibrado; Steiner decía que cada quien tiene el tono básico de uno y rasgos de los otros tres.</p>
+
+      <h3 class="subtitulo">Los dos ejes de cualidades</h3>
+      <p class="pequeno">Mojahedi y sus colegas redujeron la determinación del <em>mizaj</em> a dos subescalas: caliente/frío y húmedo/seco. Aquí se recalculan tus respuestas en esos dos ejes, como comprobación del conteo por humores.</p>
+      <div class="ejes" id="res-axes"></div>
+      <p class="pequeno" id="res-axes-note"></p>
+
+      <h3 class="subtitulo">Correspondencias de tu temperamento predominante</h3>
+      <table class="correspondencias" id="res-table"></table>
+      <div id="res-levi-note"></div>
+
+      <h3 class="subtitulo">Tu predominante, dimensión por dimensión</h3>
+      <ul class="limpia dimensiones" id="res-dims"></ul>
+      <p class="pequeno suave">La medicina astrológica llamaba a esto subtemperamento: la complexión general puede inclinarse a un humor y, en un terreno concreto como el sueño o la palabra, a otro.</p>
+
+      <div class="acciones">
+        <button class="btn dorado" id="btn-pdf" type="button">Descargar mi resultado en PDF</button>
+        <button class="btn secundario" id="btn-restart" type="button">Volver a hacer el test</button>
+      </div>
+
+      <h3 class="subtitulo">Cómo se construyó este test</h3>
+      <p class="pequeno">Ningún autor de la tradición dejó un cuestionario de autoinforme: Galeno y Avicena leían signos, y Steiner dejó criterios de observación (el andar, la mirada, el porte), no preguntas. Este instrumento es una construcción moderna que traslada esos criterios a preguntas, con el formato de los cuestionarios de <em>mizaj</em> de la medicina tradicional persa, donde cada ítem ofrece cuatro opciones, una por temperamento, y el mayor conteo marca el predominante (Roshandel et al., 2016). La regla de mezcla también es declarada: si entre el primero y el segundo hay cuatro puntos o menos, el resultado se enuncia como mixto.</p>
+      <p class="pequeno">Paracelso no aparece entre las fuentes humorales por una razón simple: rechazó la teoría de los humores y propuso en su lugar la <em>tria prima</em> (sal, azufre y mercurio). Su nombre pertenece a otra capa de este asunto, la de los seres elementales, que Éliphas Lévi retomó siglos después.</p>
+
+      <h3 class="subtitulo">Fuentes</h3>
+      <ul class="fuentes">
+        <li>Hipócrates / Pólibo, <em>Sobre la naturaleza del hombre</em>, en <em>Tratados hipocráticos VIII</em> (Gredos).</li>
+        <li>Galeno, <em>De temperamentis</em> y <em>De dignotione ex insomniis</em>.</li>
+        <li>Avicena, <em>Canon de la medicina</em>, Libro I: las diez categorías de signos de la complexión.</li>
+        <li>Cornelio Agrippa, <em>De occulta philosophia</em>, Libro I, cap. VII y XXV; Libro II, cap. VII (la escala del número cuatro). <a href="https://archive.sacred-texts.com/eso/pnm/pnm16.htm" target="_blank" rel="noopener">Texto en Sacred Texts</a>.</li>
+        <li>Marsilio Ficino, <em>De vita libri tres</em> (1489), sobre la melancolía saturnina de los letrados.</li>
+        <li>Éliphas Lévi, <em>Dogma y ritual de la alta magia</em>, Parte II, cap. IV, «La conjuración de los cuatro». <a href="https://www.theemeraldtablet.com/books/levi-transcendental-magic-1896/ritual-chapter-4/" target="_blank" rel="noopener">Texto en The Emerald Tablet</a>.</li>
+        <li>Rudolf Steiner, «El secreto de los temperamentos humanos», Berlín, 4 de marzo de 1909 (GA 57). <a href="https://rsarchive.org/Lectures/GA057/English/SOL/19090304p01.html" target="_blank" rel="noopener">Texto en Rudolf Steiner Archive</a>.</li>
+        <li>Adela Ferrer, «Medicina astrológica», con el método de conteo de testimonios de Diego Pérez de Mesa (s. XVI). <a href="https://www.adelaferrer.es/cursos/medicina_astrologia/medicina_astrologia_1.html" target="_blank" rel="noopener">adelaferrer.es</a>.</li>
+        <li>Roshandel, Ghadimi y Roshandel (2016), «Developing and standardization of a structured questionnaire to determine the temperament (Mizaj)», <em>Indian Journal of Traditional Knowledge</em> 15(2).</li>
+        <li>Mojahedi et al. (2014), «Reliability and Validity Assessment of Mizaj Questionnaire», <em>Iranian Red Crescent Medical Journal</em> 16(3).</li>
+      </ul>
+
+      <footer class="site">
+        <p>Instrumento de autoconocimiento en clave histórica y simbólica. La teoría de los humores no tiene validez médica actual: nada de lo aquí escrito es un diagnóstico ni una recomendación de salud.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+
+<!-- Hoja que se imprime como PDF -->
+<div id="print-sheet"></div>
+
+<script>
+"use strict";
+/* ================================================================
+   Datos de correspondencias (tabla del informe de investigación)
+   S = sanguíneo, C = colérico, M = melancólico, F = flemático
+   ================================================================ */
+const TEMP = {
+  S: {
+    nombre: "Sanguíneo",
+    humor: "Sangre",
+    cualidades: "Caliente y húmedo",
+    elemento: "Aire",
+    estacion: "Primavera · la infancia",
+    organo: "Hígado (en la tradición astrológica árabe, el corazón)",
+    planeta: "Júpiter, el Gran Benéfico; Venus como secundario",
+    signos: "Géminis, Libra y Acuario",
+    miembro: "El cuerpo astral, que da el tono al sistema nervioso (Steiner, GA 57)",
+    elemental: "Las salamandras, según Lévi (ver la nota bajo la tabla)",
+    andar: "Brincante y elástico; el rostro, vivo y cambiante a cada impresión",
+    sueno: "Abundante y reparador; sueños de gente, de encuentros y del color rojo",
+    apetito: "Buen apetito y digestión fácil; le molesta lo caliente y se siente a gusto con el fresco",
+    ritmo: "Empieza todo con entusiasmo y lo abandona pronto; salta de un interés a otro",
+    luz: ["Sociable y de trato fácil: entra en conversación con desconocidos sin esfuerzo.",
+          "Optimista y esperanzado; espera que las cosas salgan bien y lo contagia.",
+          "Vivaz y juguetón, con buen juicio en el trato diario, según la descripción unani."],
+    sombra: ["El interés se le apaga rápido: empieza mucho y persevera poco.",
+             "Puede quedarse en la superficie de las cosas y de las personas.",
+             "Su peligro menor, en palabras de Steiner, es la frivolidad; el mayor, dejarse arrastrar por el flujo de las impresiones."]
+  },
+  C: {
+    nombre: "Colérico",
+    humor: "Bilis amarilla",
+    cualidades: "Caliente y seco",
+    elemento: "Fuego",
+    estacion: "Verano · la juventud",
+    organo: "La vesícula biliar y el hígado",
+    planeta: "Marte; el Sol como secundario",
+    signos: "Aries, Leo y Sagitario",
+    miembro: "El Yo, que da el tono a la circulación de la sangre (Steiner, GA 57)",
+    elemental: "Los silfos, según Lévi (ver la nota bajo la tabla)",
+    andar: "El pie se asienta como si quisiera hundirse un poco en el suelo; rasgos marcados y definidos",
+    sueno: "Ligero y corto; sueños de luces, de fuego y de colores amarillos",
+    apetito: "Sed frecuente e intensa; en el exceso del humor, sabor amargo y desgana",
+    ritmo: "Incesante: no descansa hasta terminar y busca la resistencia para vencerla",
+    luz: ["Voluntad fuerte y empuje: lo que se propone, lo mueve.",
+          "Valiente y con dotes de mando; decide donde otros dudan.",
+          "Agudeza e inteligencia viva, la que Galeno atribuía a la bilis amarilla en el alma."],
+    sombra: ["Ira fácil e impaciencia; la explosión se le fija en un fin y no lo suelta.",
+             "Obstinación y, en la descripción tradicional, ánimo vengativo.",
+             "Su peligro menor, según Steiner, es la ira descontrolada; el mayor, perseguir un solo fin desde el Yo sin escuchar nada más."]
+  },
+  M: {
+    nombre: "Melancólico",
+    humor: "Bilis negra",
+    cualidades: "Frío y seco",
+    elemento: "Tierra",
+    estacion: "Otoño · la madurez",
+    organo: "El bazo",
+    planeta: "Saturno; Mercurio como secundario, «hay quien dice»",
+    signos: "Tauro, Virgo y Capricornio",
+    miembro: "El cuerpo físico, el más denso, que ofrece resistencia a los demás miembros (Steiner, GA 57)",
+    elemental: "Los gnomos, según Lévi (ver la nota bajo la tabla)",
+    andar: "Firme pero arrastrado, con la cabeza algo inclinada y la mirada apagada",
+    sueno: "Cuesta conciliarlo; sueños de lugares oscuros y de pérdidas",
+    apetito: "Apetito a rachas, el «falso apetito» de los textos: horas sin comer y luego voracidad; tendencia al estreñimiento",
+    ritmo: "Lento y firme: rumia lo mismo por largo tiempo y trabaja sobre ello hasta el fondo",
+    luz: ["Reflexivo y analítico; va al fondo de lo que le importa.",
+          "Perseverancia y constancia, las que Galeno atribuía al humor melancólico.",
+          "Capacidad de profundidad: Ficino veía en la melancolía saturnina la vía para comprender las cosas altas, y su remedio era la música, la luz y la compañía alegre."],
+    sombra: ["Tristeza que se guarda y se rumia; la herida tarda en cerrarse.",
+             "Suspicacia y timidez: se hiere con facilidad y anticipa lo que saldrá mal.",
+             "Su peligro menor, según Steiner, es la tristeza de la que no se puede salir; conviene tomarlo como advertencia histórica, no como etiqueta."]
+  },
+  F: {
+    nombre: "Flemático",
+    humor: "Flema",
+    cualidades: "Frío y húmedo",
+    elemento: "Agua",
+    estacion: "Invierno · la vejez",
+    organo: "El cerebro y los pulmones",
+    planeta: "La Luna; Venus participa en parte",
+    signos: "Cáncer, Escorpio y Piscis",
+    miembro: "El cuerpo etérico o de vida, que da el tono al sistema glandular (Steiner, GA 57)",
+    elemental: "Las ondinas, según Lévi (ver la nota bajo la tabla)",
+    andar: "Arrastrado, sin prisa; el rostro, inmóvil e impasible",
+    sueno: "Largo y pesado; sueños de agua, de lluvia y de lugares húmedos",
+    apetito: "Digestión lenta y salivación abundante; le sienta bien el calor y le apaga lo frío y crudo",
+    ritmo: "Lento y uniforme: ama la repetición y la rutina, y una vez en marcha sostiene el paso por años",
+    luz: ["Calma que no se compra: casi nada lo altera y su presencia baja el tono de un cuarto.",
+          "Paciencia y constancia parejas; lo que entra en su rutina se queda.",
+          "Mide sus palabras y sabe guardar un secreto, dice la descripción tradicional, y es leal a su gente."],
+    sombra: ["Indolencia: le cuesta arrancar y puede dejar pasar lo que pedía movimiento.",
+             "Indiferencia aparente; por dentro procesa, pero el mundo recibe silencio.",
+             "Su peligro menor, según Steiner, es perder el interés por el mundo exterior; forzado, se vuelve obstinado."]
+  }
+};
+
+const DIM_NAMES = {
+  1: "Cuerpo y complexión",
+  2: "Apetito, digestión y sed",
+  3: "Sueño y sueños",
+  4: "Ritmo de trabajo y persistencia",
+  5: "Las pasiones del alma",
+  6: "Sociabilidad y palabra",
+  7: "Calor, frío y ambiente",
+  8: "Atención, memoria y pensamiento"
+};
+</script>
+<script>
+"use strict";
+/* ================================================================
+   Las 50 preguntas. Cada opción suma 1 punto a su temperamento.
+   Dimensiones: 1 cuerpo (6) · 2 apetito (6) · 3 sueño (6) ·
+   4 ritmo de trabajo (8) · 5 pasiones (8) · 6 sociabilidad (6) ·
+   7 calor/frío (5) · 8 atención y memoria (5)
+   ================================================================ */
+const QUESTIONS = [
+/* ---- Dimensión 1 · Cuerpo y complexión ---- */
+{d:1, q:"Tu complexión de toda la vida, la de siempre, es:",
+ o:{S:"Proporcionada, con algo de carne: ni flaco ni grueso.",
+    C:"Enjuta, de pocas carnes; puro nervio y músculo marcado.",
+    M:"Delgada, de huesos finos, con tendencia a la palidez.",
+    F:"Llena, con tendencia a acumular grasa y a la redondez."}},
+{d:1, q:"Tu piel, al tacto, suele estar:",
+ o:{S:"Cálida y con buen color, algo rojiza.",
+    C:"Cálida y seca, fina.",
+    M:"Más bien fría y seca, pálida.",
+    F:"Fría y suave, pálida o blanquecina."}},
+{d:1, q:"¿Qué ha pasado con tu peso a lo largo de los años?",
+ o:{S:"Se mantiene estable sin que haga un esfuerzo especial.",
+    C:"Me cuesta subir: quemo rápido todo lo que como, como si trajera un horno dentro.",
+    M:"Me cuesta subir: como sin orden, a veces muy poco, y no engordo.",
+    F:"Subo con facilidad y me cuesta mucho bajar."}},
+{d:1, q:"Tu cabello, por naturaleza, es:",
+ o:{S:"Espeso y abundante.",
+    C:"Fuerte, rizado o con tendencia a rizarse.",
+    M:"Fino, y encaneció temprano o va en ese camino.",
+    F:"Liso y más bien escaso."}},
+{d:1, q:"Tu rostro en reposo se parece más a:",
+ o:{S:"Una expresión viva, que cambia con lo que pasa alrededor.",
+    C:"Rasgos marcados y definidos, mirada intensa.",
+    M:"Un gesto serio, a ratos caído, de mirada apagada.",
+    F:"Un gesto tranquilo, casi inmóvil, difícil de leer."}},
+{d:1, q:"Tu paso al caminar es:",
+ o:{S:"Ligero y elástico, casi brincante.",
+    C:"Firme y pesado: cada pie se asienta como si quisiera hundirse un poco en el suelo.",
+    M:"Pausado, con la cabeza algo inclinada.",
+    F:"Lento y arrastrado, sin prisa alguna."}},
+/* ---- Dimensión 2 · Apetito, digestión y sed ---- */
+{d:2, q:"Tu apetito normal es:",
+ o:{S:"Bueno y regular: disfruto la comida sin excesos.",
+    C:"Irregular según el día; a veces la sed me gana más que el hambre.",
+    M:"A rachas: puedo pasar horas sin comer y de pronto comer con voracidad.",
+    F:"Constante pero sin entusiasmo: como porque es la hora."}},
+{d:2, q:"Después de una comida pesada, tu digestión:",
+ o:{S:"Trabaja bien; al rato estoy como si nada.",
+    C:"Se calienta: acidez o un amargor en la boca.",
+    M:"Se hace lenta y pesada; me quedo rumiando la comida un buen rato.",
+    F:"Se alarga mucho, con somnolencia y pesadez."}},
+{d:2, q:"La sed en ti es:",
+ o:{S:"Normal: bebo cuando toca y listo.",
+    C:"Frecuente e intensa; la boca se me seca seguido.",
+    M:"Escasa: puedo pasar largo rato sin beber nada.",
+    F:"Poca, y noto que retengo líquidos con facilidad."}},
+{d:2, q:"En la mesa, lo que mejor te sienta es:",
+ o:{S:"Comida fresca y ligera; lo muy caliente me cae pesado.",
+    C:"Cosas frescas que me refresquen: ensaladas, fruta, agua abundante.",
+    M:"Comida caliente, algo dulce u oleosa; lo frío y seco me cae mal.",
+    F:"Comida caliente y especiada; lo frío y crudo me apaga la digestión."}},
+{d:2, q:"Tu boca, en general:",
+ o:{S:"Sin particularidades: ni seca ni con saliva de más.",
+    C:"Seca; a veces despierto con sabor amargo.",
+    M:"Seca, con la lengua algo áspera.",
+    F:"Con saliva abundante; despierto con la boca llena de flema."}},
+{d:2, q:"Tu tránsito intestinal tiende a ser:",
+ o:{S:"Regular, sin problema.",
+    C:"Rápido, y se suelta cuando estoy alterado.",
+    M:"Lento: el estreñimiento es un viejo conocido.",
+    F:"Lento y perezoso, con sensación de pesadez."}},
+/* ---- Dimensión 3 · Sueño y sueños ---- */
+{d:3, q:"Tu sueño natural, sin alarma ni obligaciones, es:",
+ o:{S:"Abundante y reparador: duermo bien y despierto de buen humor.",
+    C:"Ligero y corto: con pocas horas rindo.",
+    M:"Me cuesta conciliarlo: la cabeza sigue dando vueltas.",
+    F:"Largo y pesado: me cuesta salir de la cama."}},
+{d:3, q:"Ya dormido, tu sueño es:",
+ o:{S:"Profundo y tranquilo.",
+    C:"Inquieto: me despierto con facilidad.",
+    M:"Entrecortado: despierto de madrugada y ya no duermo igual.",
+    F:"Muy profundo: puede pasar de todo y no me entero."}},
+{d:3, q:"Tus sueños más frecuentes tienen que ver con:",
+ o:{S:"Gente, encuentros, fiestas y colores vivos; a veces, el color rojo.",
+    C:"Fuego, luces, discusiones o persecuciones, en tonos amarillos o dorados.",
+    M:"Lugares oscuros, pérdidas, escenarios tristes o inquietantes.",
+    F:"Agua: ríos, lluvia, mar, lugares húmedos."}},
+{d:3, q:"Si una noche duermes muy poco, al día siguiente:",
+ o:{S:"Lo noto poco: el ánimo me sostiene.",
+    C:"Estoy irritable y con la mecha corta.",
+    M:"Me hundo: el día se me hace cuesta arriba.",
+    F:"Funciono a media máquina, lento pero sin drama."}},
+{d:3, q:"Tu relación con la siesta es:",
+ o:{S:"Si se da, bien; si no, también.",
+    C:"Me cuesta quedarme quieto el rato que dura.",
+    M:"Rara vez la consigo: justo ahí me asaltan los pensamientos.",
+    F:"De mis placeres seguros: duermo donde sea."}},
+{d:3, q:"Al despertar, tu primer momento del día es:",
+ o:{S:"Despierto animado, listo para lo que venga.",
+    C:"Despierto ya pensando en lo que hay que hacer; arranco rápido.",
+    M:"Despierto bajo, con el ánimo por los suelos; tardo en entrar en calor.",
+    F:"Despierto lento y pesado; necesito un buen rato para arrancar."}},
+/* ---- Dimensión 4 · Ritmo de trabajo y persistencia ---- */
+{d:4, q:"Cuando empiezas un proyecto nuevo:",
+ o:{S:"Arranco con entusiasmo y contagio a los demás.",
+    C:"Arranco de inmediato y ya voy viendo qué obstáculos hay que derribar.",
+    M:"Tardo en arrancar: primero lo pienso todo por dentro.",
+    F:"Arranco despacio, pero cuando agarro el ritmo ya no paro."}},
+{d:4, q:"A la mitad de un proyecto largo:",
+ o:{S:"Ya me está llamando otra cosa nueva.",
+    C:"Sigo empujando: abandonar no es opción.",
+    M:"Sigo en lo mismo, dándole vueltas y perfeccionándolo.",
+    F:"Sigo al mismo paso, sin acelerar ni frenar."}},
+{d:4, q:"Tu ritmo de trabajo en un día normal es:",
+ o:{S:"Por rachas de entusiasmo, con pausas para convivir.",
+    C:"Intenso y continuo: descanso cuando termino.",
+    M:"Lento pero constante, con muchas revisiones.",
+    F:"Uniforme y pausado: la rutina me ordena."}},
+{d:4, q:"Ante un obstáculo que bloquea tu trabajo:",
+ o:{S:"Busco otra ruta o lo dejo para después; no me clavo.",
+    C:"Lo enfrento de frente hasta vencerlo.",
+    M:"Me detengo a analizarlo por todos lados antes de moverme.",
+    F:"Espero: muchas veces el obstáculo se mueve solo."}},
+{d:4, q:"El movimiento físico en tu día:",
+ o:{S:"Me muevo con gusto: el cuerpo me pide actividad y gente.",
+    C:"No paro: estar quieto me desespera.",
+    M:"Prefiero la quietud: el movimiento me cansa pronto.",
+    F:"Me muevo lo indispensable: el reposo es mi estado natural."}},
+{d:4, q:"Si te toca una tarea repetitiva y larga:",
+ o:{S:"Se me hace pesada: necesito variar o platicar mientras tanto.",
+    C:"La hago a toda velocidad para quitármela de encima.",
+    M:"La hago con cuidado, revisando cada parte.",
+    F:"Es mi terreno: puedo hacer lo mismo por horas sin aburrirme."}},
+{d:4, q:"¿Cuántos frentes sueles traer abiertos a la vez?",
+ o:{S:"Varios, y salto de uno a otro según el ánimo.",
+    C:"Varios, pero todos empujados con la misma exigencia.",
+    M:"Uno o dos: me cuesta soltar el que traigo en la cabeza.",
+    F:"Los de siempre: no busco abrir frentes nuevos."}},
+{d:4, q:"Tu persistencia, honestamente:",
+ o:{S:"Empiezo mucho y termino menos.",
+    C:"Lo que empiezo lo termino, cueste lo que cueste.",
+    M:"Tardo, pero lo que tomo en serio lo sigo hasta el fondo.",
+    F:"No empiezo mucho, pero lo que entra en mi rutina se queda años."}},
+/* ---- Dimensión 5 · Las pasiones del alma ---- */
+{d:5, q:"Cuando algo te hace enojar:",
+ o:{S:"Me enojo rápido y se me pasa rápido: al rato ya estoy riendo.",
+    C:"Exploto con fuerza y el enojo se me queda fijado en lo que lo causó.",
+    M:"Me lo guardo: por fuera callo, por dentro sigo rumiando.",
+    F:"Tardo mucho en enojarme: casi nada me altera."}},
+{d:5, q:"Cuando recibes una ofensa o una injusticia:",
+ o:{S:"Me duele un momento y luego lo dejo ir.",
+    C:"Respondo en el acto: no dejo pasar ni una.",
+    M:"Me hiere hondo y lo recuerdo por mucho tiempo.",
+    F:"Lo dejo pasar: pelear me cuesta más que la ofensa."}},
+{d:5, q:"La alegría en ti se nota así:",
+ o:{S:"Expansiva: río, hablo y la comparto con quien esté cerca.",
+    C:"Como energía para hacer: la alegría me pone en movimiento.",
+    M:"Discreta: la disfruto por dentro, sin hacer ruido.",
+    F:"Tranquila: una satisfacción serena que dura."}},
+{d:5, q:"El miedo o la preocupación te visitan sobre todo:",
+ o:{S:"Poco: en general espero que las cosas salgan bien.",
+    C:"Ante la posibilidad de perder, o de que algo escape a mi control.",
+    M:"Seguido: anticipo lo que puede salir mal.",
+    F:"Rara vez: me preocupo cuando el problema ya está encima."}},
+{d:5, q:"En una discusión acalorada:",
+ o:{S:"Discuto un rato y luego busco bajar el tono con una broma.",
+    C:"Subo la voz y sostengo mi posición hasta el final.",
+    M:"Me retiro: seguir discutiendo me desgasta por dentro.",
+    F:"Callo y espero a que pase la tormenta."}},
+{d:5, q:"Tus emociones, en general, son:",
+ o:{S:"Rápidas y cambiantes: paso de una a otra sin quedarme en ninguna.",
+    C:"Intensas y dirigidas: cuando siento algo, siento con todo.",
+    M:"Profundas y duraderas: lo que me mueve, me mueve por días.",
+    F:"Parejas y tenues: mi ánimo se mueve poco."}},
+{d:5, q:"Cuando algo sale mal por tu culpa:",
+ o:{S:"Lo reconozco, me río de mí y sigo adelante.",
+    C:"Me frustro conmigo mismo y me exijo el doble.",
+    M:"Me lo reprocho por mucho tiempo: le doy vueltas de noche.",
+    F:"Lo acepto y sigo: reprocharme no me sirve de nada."}},
+{d:5, q:"Ante una mala noticia inesperada, tu primera reacción es:",
+ o:{S:"Buscar a alguien para contarlo y desahogarme.",
+    C:"Actuar: ver qué se puede hacer ya mismo.",
+    M:"Quedarme en silencio, procesándolo por dentro.",
+    F:"Mantener la calma y esperar a ver cómo se acomoda."}},
+/* ---- Dimensión 6 · Sociabilidad y palabra ---- */
+{d:6, q:"En una reunión con gente que apenas conoces:",
+ o:{S:"Entro en conversación con facilidad: la gente nueva me anima.",
+    C:"Observo poco y pronto estoy opinando o proponiendo.",
+    M:"Me quedo en la orilla, escuchando y hablando poco.",
+    F:"Estoy a gusto sin hablar mucho: no me urge participar."}},
+{d:6, q:"En un grupo, tu papel natural es:",
+ o:{S:"El que anima y conecta a unos con otros.",
+    C:"El que decide y empuja para que las cosas pasen.",
+    M:"El que piensa antes de que el grupo se mueva; a veces, el que advierte el problema.",
+    F:"El que sostiene: constante y confiable, sin buscar el centro."}},
+{d:6, q:"Tu manera de hablar es:",
+ o:{S:"Fluida y expresiva: hablo con las manos y con la cara.",
+    C:"Directa y cortante: voy al punto.",
+    M:"Escasa y al fondo: hablo poco, y cuando hablo voy al asunto entero.",
+    F:"Despacio y solo lo necesario: mido mis palabras."}},
+{d:6, q:"¿Qué te pasa con guardar un secreto?",
+ o:{S:"Me cuesta: lo que sé se me sale en la conversación.",
+    C:"Lo guardo si importa, pero sin sistema: si hay que decirlo, lo digo.",
+    M:"Lo guardo; y los míos me cuesta mucho confiarlos.",
+    F:"Lo guardo sin esfuerzo: es de las cosas que mejor se me dan."}},
+{d:6, q:"Cuando hay que organizar algo entre varios:",
+ o:{S:"Junto a la gente y pongo el ambiente; la logística fina, que la lleve otro.",
+    C:"Tomo el mando: alguien tiene que decidir.",
+    M:"Prefiero que otro mande; yo aporto el análisis.",
+    F:"Hago mi parte sin ruido; si nadie manda, sigo mi rutina."}},
+{d:6, q:"Tu vida social ideal es:",
+ o:{S:"Mucha gente, planes seguidos, variedad.",
+    C:"Poca gente pero elegida: conversación con sustancia o un proyecto en común.",
+    M:"Muy poca gente: prefiero un amigo a fondo que diez conocidos.",
+    F:"La de siempre: las mismas personas, los mismos lugares, sin sobresaltos."}},
+/* ---- Dimensión 7 · Calor, frío y ambiente ---- */
+{d:7, q:"En un día de calor fuerte y húmedo:",
+ o:{S:"Me agobia y me quita el ánimo: el calor me pesa.",
+    C:"Me pone irritable e impaciente: el calor me enciende por dentro.",
+    M:"Lo tolero: es el frío el que me apaga.",
+    F:"Me sienta bien: con calor funciono mejor."}},
+{d:7, q:"En un día de frío:",
+ o:{S:"Me siento a gusto: el fresco me activa.",
+    C:"Lo aguanto bien mientras me mantenga en movimiento.",
+    M:"Me cala hasta los huesos y me pone más sombrío.",
+    F:"Me adormece: solo quiero estar bajo una cobija."}},
+{d:7, q:"Los días que mejor te sientan son:",
+ o:{S:"Los de primavera: templados, luminosos, con aire fresco.",
+    C:"Frescos y secos: sol sin bochorno.",
+    M:"Cálidos y algo húmedos, sin viento frío.",
+    F:"Los de calor pleno, de verano."}},
+{d:7, q:"Tu cuerpo reacciona al clima así:",
+ o:{S:"Sudo con facilidad y me ruborizo pronto.",
+    C:"Mi piel se calienta rápido; sudo cuando me altero o me esfuerzo.",
+    M:"Traigo las manos y los pies fríos con frecuencia.",
+    F:"Noto pesadez e hinchazón: mi cuerpo retiene."}},
+{d:7, q:"Para sentirte bien en tu casa necesitas:",
+ o:{S:"Aire fresco y luz: el encierro caluroso me mata.",
+    C:"Un espacio fresco y ventilado: el calor encerrado me desespera.",
+    M:"Calorcito, humedad agradable y un rincón propio y silencioso.",
+    F:"Calor y comodidad: cobija, asiento blando y nada de corrientes de aire frío."}},
+/* ---- Dimensión 8 · Atención, memoria y pensamiento ---- */
+{d:8, q:"Tu atención, cuando algo te interesa:",
+ o:{S:"Se enciende rápido, pero salta a otra cosa en cuanto aparece algo nuevo.",
+    C:"Se fija en el objetivo y no lo suelta hasta resolverlo.",
+    M:"Se queda rumiando un solo tema por largo tiempo.",
+    F:"Tarda en encenderse, pero luego se mantiene estable."}},
+{d:8, q:"Tu memoria funciona así:",
+ o:{S:"Recuerdo caras, ambientes y anécdotas; olvido los datos sueltos.",
+    C:"Recuerdo y olvido rápido: me quedo con lo útil para actuar.",
+    M:"Recuerdo con detalle lo que me importó o me hirió, aunque pasen años.",
+    F:"Me cuesta fijar lo nuevo; lo aprendido por rutina no se me olvida."}},
+{d:8, q:"Cuando estudias o lees algo denso:",
+ o:{S:"Necesito variedad: cambiar de tema, comentarlo con alguien, moverme.",
+    C:"Voy a lo que sirve: si no veo el para qué, lo dejo.",
+    M:"Es mi elemento: puedo pasar horas a solas con un texto difícil.",
+    F:"Avanzo despacio pero seguro: la repetición me fija las cosas."}},
+{d:8, q:"Tus pensamientos antes de dormir:",
+ o:{S:"Se apagan pronto: el día se cierra sin ruido.",
+    C:"Repasan lo que falta por hacer mañana.",
+    M:"Dan vueltas sobre lo mismo: una frase, un error, una preocupación.",
+    F:"Casi no hay: caigo dormido antes de pensar mucho."}},
+{d:8, q:"Ante una idea nueva que contradice lo que pensabas:",
+ o:{S:"Me entusiasma al principio; luego veo si me sigue interesando.",
+    C:"La pongo a prueba de inmediato: si resiste, la adopto.",
+    M:"La examino con sospecha y la comparo con todo lo que sé antes de aceptarla.",
+    F:"No me altera: sigo con lo que ya me funciona hasta que la nueva se impone sola."}}
+];
+</script>
+<script>
+"use strict";
+/* ================================================================
+   Lógica del cuestionario
+   ================================================================ */
+const ROTS = [["S","C","M","F"],["C","M","F","S"],["M","F","S","C"],["F","S","C","M"]];
+const KEYS = ["S","C","M","F"];
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+
+const $ = id => document.getElementById(id);
+const screens = { intro: $("screen-intro"), quiz: $("screen-quiz"), result: $("screen-result") };
+function show(name){
+  Object.values(screens).forEach(s => s.classList.remove("active"));
+  screens[name].classList.add("active");
+  window.scrollTo({top:0});
+}
+
+function renderQuestion(){
+  const item = QUESTIONS[current];
+  $("quiz-dimension").textContent = DIM_NAMES[item.d];
+  $("quiz-counter").textContent = "Pregunta " + (current + 1) + " de " + QUESTIONS.length;
+  $("quiz-bar").style.width = (current / QUESTIONS.length * 100) + "%";
+  $("quiz-question").textContent = item.q;
+  const box = $("quiz-options");
+  box.innerHTML = "";
+  ROTS[current % 4].forEach(k => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opcion" + (answers[current] === k ? " elegida" : "");
+    b.textContent = item.o[k];
+    b.addEventListener("click", () => choose(k));
+    box.appendChild(b);
+  });
+  $("btn-back").disabled = current === 0;
+}
+
+function choose(k){
+  answers[current] = k;
+  renderQuestion();
+  setTimeout(() => {
+    if (current < QUESTIONS.length - 1) { current++; renderQuestion(); }
+    else { showResult(); }
+  }, 180);
+}
+
+function computeScores(){
+  const scores = {S:0, C:0, M:0, F:0};
+  const perDim = {};
+  answers.forEach((a, i) => {
+    if (!a) return;
+    scores[a]++;
+    const d = QUESTIONS[i].d;
+    if (!perDim[d]) perDim[d] = {S:0, C:0, M:0, F:0};
+    perDim[d][a]++;
+  });
+  const order = KEYS.slice().sort((a, b) => scores[b] - scores[a]);
+  return { scores, perDim, order };
+}
+
+function axesOf(scores){
+  return {
+    caliente: scores.S + scores.C, frio: scores.M + scores.F,
+    humedo: scores.S + scores.F, seco: scores.C + scores.M
+  };
+}
+function tempFromAxes(ax){
+  const cal = ax.caliente >= ax.frio, hum = ax.humedo >= ax.seco;
+  if (cal && hum) return "S";
+  if (cal && !hum) return "C";
+  if (!cal && !hum) return "M";
+  return "F";
+}
+
+function esc(s){ return s; } // los textos son propios y seguros
+
+function resultHTML(){
+  const { scores, perDim, order } = computeScores();
+  const first = order[0], second = order[1];
+  const diff = scores[first] - scores[second];
+  let tipo, titulo;
+  if (diff <= 4) {
+    titulo = TEMP[first].nombre + " – " + TEMP[second].nombre;
+    tipo = "Temperamento mixto";
+  } else if (diff >= 10) {
+    titulo = TEMP[first].nombre;
+    tipo = "Temperamento predominante claro · segundo: " + TEMP[second].nombre.toLowerCase();
+  } else {
+    titulo = TEMP[first].nombre;
+    tipo = "Temperamento predominante, con un segundo fuerte: " + TEMP[second].nombre.toLowerCase();
+  }
+  return { scores, perDim, order, first, second, diff, tipo, titulo };
+}
+
+function showResult(){
+  const r = resultHTML();
+  $("res-name").textContent = r.titulo;
+  $("res-type").textContent = r.tipo + " · " + r.scores[r.first] + " de 50 respuestas en el predominante";
+
+  // Descripción: luz y sombra del predominante (y del segundo si es mixto)
+  let desc = "";
+  const describe = (k, etiqueta) => {
+    const t = TEMP[k];
+    return "<p>" + etiqueta + " se lee en su humor: la <strong>" + t.humor.toLowerCase() + "</strong>, " +
+      t.cualidades.toLowerCase() + ", del elemento " + t.elemento.toLowerCase() + ". " +
+      "Su ritmo: " + t.ritmo.charAt(0).toLowerCase() + t.ritmo.slice(1) + ".</p>" +
+      "<h3 class='subtitulo'>Su luz</h3><ul class='limpia'>" +
+      t.luz.map(x => "<li>" + x + "</li>").join("") + "</ul>" +
+      "<h3 class='subtitulo'>Su sombra</h3><ul class='limpia'>" +
+      t.sombra.map(x => "<li>" + x + "</li>").join("") + "</ul>";
+  };
+  desc = describe(r.first, "El predominante");
+  if (r.diff <= 4) {
+    desc += "<h3 class='subtitulo'>El segundo, que casi empata: " + TEMP[r.second].nombre.toLowerCase() + "</h3>" + describe(r.second, "El segundo");
+  } else if (r.scores[r.second] === 0) {
+    desc += "<p class='pequeno suave'>Todas tus respuestas cayeron en un solo temperamento, algo que la tradición miraría con sospecha: ni Galeno ni Steiner admitían tipos puros en la vida real. Vale la pena repetir el test otro día, contestando con más calma.</p>";
+  } else {
+    desc += "<p class='pequeno suave'>Segundo temperamento: <strong>" + TEMP[r.second].nombre + "</strong> (" + r.scores[r.second] + " puntos). En la práctica es el subtemperamento: colorea al predominante y se nota en los terrenos donde este afloja.</p>";
+  }
+  $("res-desc").innerHTML = desc;
+
+  // Puntuaciones
+  $("res-scores").innerHTML = r.order.map((k, i) => {
+    const pct = Math.round(r.scores[k] / QUESTIONS.length * 100);
+    const cls = i === 0 ? " primero" : (i === 1 ? " segundo" : "");
+    return "<div class='puntaje" + cls + "'><div class='fila'><span class='nombre'>" + TEMP[k].nombre +
+      "</span><span>" + r.scores[k] + " puntos · " + pct + " %</span></div>" +
+      "<div class='pista'><div class='relleno' style='width:" + pct + "%'></div></div></div>";
+  }).join("");
+
+  // Ejes
+  const ax = axesOf(r.scores);
+  $("res-axes").innerHTML =
+    "<div class='eje'><div class='eje-titulo'>Temperatura</div><div class='eje-valores'><span>Caliente " + ax.caliente + "</span><span>Frío " + ax.frio + "</span></div></div>" +
+    "<div class='eje'><div class='eje-titulo'>Humedad</div><div class='eje-valores'><span>Húmedo " + ax.humedo + "</span><span>Seco " + ax.seco + "</span></div></div>";
+  const porEjes = tempFromAxes(ax);
+  $("res-axes-note").textContent = (porEjes === r.first)
+    ? "Por los dos ejes, tu complexión cae en el mismo temperamento que por el conteo de humores: " + TEMP[porEjes].nombre.toLowerCase() + " (" + TEMP[porEjes].cualidades.toLowerCase() + "). Las dos vías de la tradición, la de los humores y la de las cualidades, llegan al mismo sitio."
+    : "Por los dos ejes, tu complexión cae en " + TEMP[porEjes].nombre.toLowerCase() + " (" + TEMP[porEjes].cualidades.toLowerCase() + "), mientras el conteo por humores da " + TEMP[r.first].nombre.toLowerCase() + ". La discrepancia es informativa: tus cualidades de fondo tiran hacia un lado y tus conductas contadas, hacia otro; léelo como un predominante disputado, no como un error.";
+
+  // Tabla de correspondencias del predominante
+  const t = TEMP[r.first];
+  const filas = [
+    ["Humor", t.humor], ["Cualidades", t.cualidades], ["Elemento", t.elemento],
+    ["Estación y edad", t.estacion], ["Órgano o sede tradicional", t.organo],
+    ["Planeta", t.planeta], ["Signos", t.signos],
+    ["Miembro que predomina (Steiner)", t.miembro],
+    ["Elemental que lo rige (Lévi)", t.elemental],
+    ["Andar y porte", t.andar], ["Sueño y sueños", t.sueno],
+    ["Apetito y digestión", t.apetito], ["Ritmo de trabajo", t.ritmo]
+  ];
+  $("res-table").innerHTML = filas.map(f => "<tr><th>" + f[0] + "</th><td>" + f[1] + "</td></tr>").join("");
+  $("res-levi-note").innerHTML = "<div class='aviso'><p><strong>La correspondencia de Lévi no es la que uno esperaría.</strong> En el capítulo «La conjuración de los cuatro» del <em>Dogma y ritual de la alta magia</em>, los elementales rigen así: los gnomos, seres de tierra, al melancólico; las ondinas, de agua, al flemático; pero las salamandras, seres de fuego, rigen al sanguíneo, y los silfos, seres de aire, al colérico o bilioso. Lévi cruza las dos series a propósito y el texto se reproduce tal cual, sin «corregirlo» para que cuadre con la tabla médica. La afinidad adivinatoria que añade el mismo capítulo: el sanguíneo, a la aeromancia; el bilioso, a la piromancia; el flemático, a la hidromancia; el melancólico, a la geomancia.</p></div>";
+
+  // Predominante por dimensión
+  $("res-dims").innerHTML = Object.keys(DIM_NAMES).map(d => {
+    const pd = r.perDim[d] || {S:0, C:0, M:0, F:0};
+    const dom = KEYS.slice().sort((a, b) => pd[b] - pd[a])[0];
+    return "<li><span>" + DIM_NAMES[d] + "</span><span>" + TEMP[dom].nombre + "</span></li>";
+  }).join("");
+
+  buildPrintSheet(r);
+  show("result");
+}
+
+function buildPrintSheet(r){
+  const t = TEMP[r.first];
+  const ax = axesOf(r.scores);
+  const filas = [
+    ["Humor", t.humor], ["Cualidades", t.cualidades], ["Elemento", t.elemento],
+    ["Estación y edad", t.estacion], ["Órgano o sede tradicional", t.organo],
+    ["Planeta", t.planeta], ["Signos", t.signos],
+    ["Miembro que predomina (Steiner)", t.miembro],
+    ["Elemental que lo rige (Lévi)", t.elemental],
+    ["Andar y porte", t.andar], ["Sueño y sueños", t.sueno],
+    ["Apetito y digestión", t.apetito], ["Ritmo de trabajo", t.ritmo]
+  ];
+  const punt = r.order.map(k => "<li>" + TEMP[k].nombre + ": " + r.scores[k] + " puntos (" + Math.round(r.scores[k] / 50 * 100) + " %)</li>").join("");
+  const luz = t.luz.map(x => "<li>" + x + "</li>").join("");
+  const sombra = t.sombra.map(x => "<li>" + x + "</li>").join("");
+  $("print-sheet").innerHTML =
+    "<h1>Los cuatro temperamentos</h1>" +
+    "<div class='tipo'>" + r.tipo + "</div>" +
+    "<h2>" + r.titulo + "</h2>" +
+    "<p>Humor: <strong>" + t.humor + "</strong> · " + t.cualidades + " · Elemento " + t.elemento + ". Su ritmo: " + t.ritmo.charAt(0).toLowerCase() + t.ritmo.slice(1) + ".</p>" +
+    "<h2>Puntuaciones</h2><ul>" + punt + "</ul>" +
+    "<p>Ejes de cualidades — Caliente " + ax.caliente + " / Frío " + ax.frio + " · Húmedo " + ax.humedo + " / Seco " + ax.seco + ".</p>" +
+    "<h2>Su luz</h2><ul>" + luz + "</ul>" +
+    "<h2>Su sombra</h2><ul>" + sombra + "</ul>" +
+    (r.diff <= 4
+      ? "<h2>El segundo, que casi empata: " + TEMP[r.second].nombre + "</h2>" +
+        "<h2>Su luz</h2><ul>" + TEMP[r.second].luz.map(x => "<li>" + x + "</li>").join("") + "</ul>" +
+        "<h2>Su sombra</h2><ul>" + TEMP[r.second].sombra.map(x => "<li>" + x + "</li>").join("") + "</ul>"
+      : "") +
+    "<h2>Correspondencias</h2><table>" +
+    filas.map(f => "<tr><th>" + f[0] + "</th><td>" + f[1] + "</td></tr>").join("") +
+    "</table>" +
+    "<p>Nota sobre Lévi: en «La conjuración de los cuatro» (<em>Dogma y ritual de la alta magia</em>), las salamandras (fuego) rigen al sanguíneo y los silfos (aire) al colérico o bilioso; los gnomos (tierra), al melancólico, y las ondinas (agua), al flemático. Es la asignación textual de Lévi, distinta de la correspondencia elemental de la medicina.</p>" +
+    "<div class='pie'>Test de los cuatro temperamentos, construido desde las fuentes de la tradición humoral y hermética (Hipócrates, Galeno, Avicena, Agrippa, Ficino, Lévi, Steiner; formato de conteo según los cuestionarios de mizaj de Roshandel et al., 2016). Instrumento de autoconocimiento en clave histórica y simbólica: la teoría de los humores no tiene validez médica actual y este resultado no es un diagnóstico.</div>";
+}
+
+$("btn-start").addEventListener("click", () => { current = 0; renderQuestion(); show("quiz"); });
+$("btn-back").addEventListener("click", () => { if (current > 0) { current--; renderQuestion(); } });
+$("btn-restart").addEventListener("click", () => {
+  answers = new Array(QUESTIONS.length).fill(null);
+  current = 0; renderQuestion(); show("quiz");
+});
+$("btn-pdf").addEventListener("click", () => { window.print(); });
+</script>
+</body>
+</html>
